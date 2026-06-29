@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Seraphina 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0033 0%, #2d0057 40%, #4a0080 70%, #1a0033 100%);
+    font-family: 'Lato', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  /* ── Bubbles ── */
+  .bubble {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(220,180,255,0.35), rgba(150,80,255,0.08));
+    border: 1px solid rgba(200,150,255,0.2);
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) scale(1); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+  }
+
+  /* ── Floating flowers ── */
+  .flower {
+    position: fixed;
+    font-size: 1.4rem;
+    animation: floatFlower linear infinite;
+    pointer-events: none;
+    opacity: 0;
+  }
+  @keyframes floatFlower {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.8; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── Burst particles on open ── */
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: burst 1s ease-out forwards;
+  }
+  @keyframes burst {
+    0%   { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* ── Center stage ── */
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  /* ── Gift box ── */
+  .gift-wrap {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s;
+    user-select: none;
+  }
+  .gift-wrap:hover { transform: scale(1.05); }
+  .gift-wrap:active { transform: scale(0.97); }
+
+  .gift-emoji {
+    font-size: 7rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 24px rgba(200,130,255,0.7));
+    animation: giftPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes giftPulse {
+    0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 24px rgba(200,130,255,0.7)); }
+    50%       { transform: scale(1.07) rotate(2deg); filter: drop-shadow(0 0 40px rgba(220,160,255,1)); }
+  }
+
+  .tap-hint {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(220,180,255,0.7);
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* ── Letter card ── */
+  .letter-card {
+    display: none;
+    opacity: 0;
+    max-width: 520px;
+    width: 100%;
+    background: linear-gradient(160deg, rgba(60,0,100,0.85), rgba(30,0,60,0.9));
+    border: 1px solid rgba(200,140,255,0.3);
+    border-radius: 20px;
+    padding: 44px 40px 40px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 60px rgba(150,60,255,0.35), inset 0 1px 0 rgba(255,255,255,0.07);
+    position: relative;
+    overflow: hidden;
+    animation: cardIn 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+  .letter-card.show { display: block; }
+  @keyframes cardIn {
+    0%   { opacity: 0; transform: scale(0.7) translateY(30px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* decorative corner flowers */
+  .letter-card::before, .letter-card::after {
+    content: '🌸';
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.45;
+  }
+  .letter-card::before { top: 14px; left: 16px; }
+  .letter-card::after  { bottom: 14px; right: 16px; transform: rotate(180deg); }
+
+  .to-line {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(220,180,255,0.6);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .letter-body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(240,220,255,0.92);
+  }
+
+  .letter-body p { margin-bottom: 18px; }
+  .letter-body p:last-child { margin-bottom: 0; }
+
+  .from-line {
+    margin-top: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(220,160,255,0.85);
+    text-align: right;
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,130,255,0.5), transparent);
+    margin: 18px auto;
+  }
+
+  /* heart sparkle top center */
+  .heart-deco {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    animation: heartbeat 1.6s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100%{transform:scale(1)} 30%{transform:scale(1.2)} 60%{transform:scale(0.95)}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <!-- Gift box -->
+  <div class="gift-wrap" id="giftBox" onclick="openGift()">
+    <div class="gift-emoji">🎁</div>
+    <span class="tap-hint">tap to open</span>
+  </div>
+
+  <!-- Letter card (hidden until tap) -->
+  <div class="letter-card" id="letterCard">
+    <div class="heart-deco">💜</div>
+    <p class="to-line">To Sarafina,</p>
+    <div class="divider"></div>
+    <div class="letter-body">
+      <p>Soo.. I've never done this before, and by "this" I mean actually writing something out to let someone know how appreciated they are. But you deserve it.</p>
+      <p>I like how you've basically become part of my daily routine now — especially considering we haven't even known each other that long. I keep forgetting that by January we barely knew each other like that.</p>
+      <p>Anyways, I just wanted to let you know how glad I am to have someone like you. Someone I can talk to about literally anything. You're the first person I reach out to when anything happens in my life — big or small — and you don't know how much that means to me. Just having someone you can share the little things with... that's actually everything.</p>
+      <p>So yeah. I'm really glad you're here. 🤍</p>
+      <p>I heart u 🫶🫶💕</p>
+    </div>
+    <div class="from-line">— Lewis 💜</div>
+  </div>
+</div>
+
+<script>
+  // ── Generate bubbles ──
+  const bubbleCount = 18;
+  for (let i = 0; i < bubbleCount; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = Math.random() * 60 + 20;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}vw;
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    document.body.appendChild(b);
+  }
+
+  // ── Generate floating flowers ──
+  const flowerEmojis = ['🌸','🌷','💐','🌺','🌼','✿'];
+  for (let i = 0; i < 14; i++) {
+    const f = document.createElement('div');
+    f.className = 'flower';
+    f.textContent = flowerEmojis[Math.floor(Math.random()*flowerEmojis.length)];
+    f.style.cssText = `
+      left:${Math.random()*100}vw;
+      font-size:${Math.random()*1.2+0.9}rem;
+      animation-duration:${Math.random()*14+10}s;
+      animation-delay:${Math.random()*12}s;
+    `;
+    document.body.appendChild(f);
+  }
+
+  // ── Open gift ──
+  function openGift() {
+    const box  = document.getElementById('giftBox');
+    const card = document.getElementById('letterCard');
+
+    // burst particles
+    spawnBurst();
+
+    // hide gift, show letter
+    box.style.transition = 'opacity 0.3s, transform 0.3s';
+    box.style.opacity = '0';
+    box.style.transform = 'scale(0.5)';
+    setTimeout(() => {
+      box.style.display = 'none';
+      card.classList.add('show');
+    }, 300);
+  }
+
+  function spawnBurst() {
+    const colors = ['#c084fc','#e879f9','#a855f7','#7c3aed','#f0abfc','#ffffff'];
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 10 + 4;
+      const angle = Math.random() * 2 * Math.PI;
+      const dist  = Math.random() * 200 + 60;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${cx}px; top:${cy}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        --tx:${Math.cos(angle)*dist}px;
+        --ty:${Math.sin(angle)*dist}px;
+      `;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1000);
+    }
+  }
+</script>
+</body>
+</html>
